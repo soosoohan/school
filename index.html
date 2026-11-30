@@ -152,8 +152,8 @@ header > .banner {
   container-type: inline-size;
   width: 100%;
   aspect-ratio: 4.5 / 1;
-  margin: 5px auto 20px;   /* header > div 의 margin 30px 덮어쓰기 */
-  background: var(--banner-bg, #157575);
+  margin: 5px auto 20px; 
+  background: var(--banner-bg);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -163,12 +163,20 @@ header > .banner {
   line-height: 1.1;
   font-family: 'Jua', sans-serif;
 }
+
+
+.banner {
+  overflow: hidden; 
+}
 .banner img {
-  height: 95%;
+  align-self: flex-end;      /* 그림을 배너 바닥에 붙임 */
+  height: 100%;
   width: 22cqw;
   object-fit: contain;
-  border-radius: 2cqw;
+  object-position: bottom;   /* 그림 안에서도 아래쪽 기준으로 맞춤 */
 }
+
+
 .banner-ko {
   font-family: 'Jua', sans-serif;
   font-size: 10cqw;
@@ -575,12 +583,12 @@ body { padding: 10px; }
 
 <header>
 <div class="banner">
-  <img src="https://soosooland.com/school/mongbanner2.jpeg" alt="">
+  <img src="https://soosooland.com/school/mongleft.png" alt="">
   <div>
     <div class="banner-ko">모음 스쿨</div>
     <div class="banner-en">Moeum school</div>
   </div>
-  <img src="https://soosooland.com/school/mongflower2.jpeg" alt="">
+  <img src="https://soosooland.com/school/mongright.png" alt="">
 </div>
 <h2 class="lang-ko">1학년 교과서 낱말부터 차근차근 퀴즈로 공부해요!</h2>
 <h2 class="lang-en">Learn words from 1st-grade textbooks, step by step, with quizzes!</h2>
@@ -848,13 +856,13 @@ body { padding: 10px; }
 
 <script>
 const dailyThemes = {
-2: { bg: '#1B3A52', white: '#F4F6F5', black: '#1B2B2B', primary: '#91b2c7', sub: '#4F7C99', accent: '#E8956F', name: '월요일' }, // 짙은 남청
-3: { bg: '#1F4A3E', white: '#F4F6F5', black: '#1B2B2B', primary: '#7FA89A', sub: '#4C8577', accent: '#F2A65A', name: '화요일' }, // 짙은 숲초록
-4: { bg: '#3B4A22', white: '#F7F5F0', black: '#2A2320', primary: '#B8C46F', sub: '#6B7A3F', accent: '#f7b2e3', name: '수요일' }, // 짙은 올리브
-5: { bg: '#4A2B1E', white: '#F7F5F0', black: '#2A2320', primary: '#D08A5A', sub: '#A85432', accent: '#5AB8D0', name: '목요일' }, // 짙은 갈색
-6: { bg: '#24305A', white: '#F8F6FA', black: '#241F2B', primary: '#fcdd95', sub: '#C8A24A', accent: '#a5cbfa', name: '금요일' }, // 짙은 남색
-0: { bg: '#5C2B38', white: '#F8F6FA', black: '#241F2B', primary: '#ffaaa1', sub: '#C46A6A', accent: '#6FD0B8', name: '토요일' }, // 짙은 와인색
-1: { bg: '#2E2650', white: '#F8F6FA', black: '#241F2B', primary: '#9A8FBF', sub: '#6B5CA0', accent: '#C5D08F', name: '일요일' } // 짙은 보라
+1: { bg: '#1B3A52', white: '#F4F6F5', black: '#1B2B2B', primary: '#91b2c7', sub: '#4F7C99', accent: '#E8956F', name: '월요일' }, // 짙은 남청
+2: { bg: '#1F4A3E', white: '#F4F6F5', black: '#1B2B2B', primary: '#7FA89A', sub: '#4C8577', accent: '#F2A65A', name: '화요일' }, // 짙은 숲초록
+3: { bg: '#3B4A22', white: '#F7F5F0', black: '#2A2320', primary: '#B8C46F', sub: '#6B7A3F', accent: '#f7b2e3', name: '수요일' }, // 짙은 올리브
+4: { bg: '#4A2B1E', white: '#F7F5F0', black: '#2A2320', primary: '#D08A5A', sub: '#A85432', accent: '#5AB8D0', name: '목요일' }, // 짙은 갈색
+5: { bg: '#24305A', white: '#F8F6FA', black: '#241F2B', primary: '#fcdd95', sub: '#C8A24A', accent: '#a5cbfa', name: '금요일' }, // 짙은 남색
+6: { bg: '#5C2B38', white: '#F8F6FA', black: '#241F2B', primary: '#ffaaa1', sub: '#C46A6A', accent: '#6FD0B8', name: '토요일' }, // 짙은 와인색
+0: { bg: '#2E2650', white: '#F8F6FA', black: '#241F2B', primary: '#9A8FBF', sub: '#6B5CA0', accent: '#C5D08F', name: '일요일' } // 짙은 보라
 };
 
 function applyDailyTheme() {
@@ -1682,13 +1690,13 @@ window.addEventListener('load', () => {
 
 (function () {
   const BANNER_COLORS = {
-    2: { bg: '#91b2c7', ko: '#1B3A52', en: '#bd5322' },
-    3: { bg: '#7FA89A', ko: '#1F4A3E', en: '#F2A65A' },
-    4: { bg: '#B8C46F', ko: '#3B4A22', en: '#f000aa' },
-    5: { bg: '#b37042', ko: '#4A2B1E', en: '#9bd2e0' },
-    6: { bg: '#d4a63b', ko: '#24305A', en: '#4e8cd9' },
-    0: { bg: '#ffaaa1', ko: '#5C2B38', en: '#83f2d7' },
-    1: { bg: '#9A8FBF', ko: '#2E2650', en: '#C5D08F' }
+    1: { bg: '#91b2c7', ko: '#1B3A52', en: '#bd5322' },
+    2: { bg: '#7FA89A', ko: '#1F4A3E', en: '#F2A65A' },
+    3: { bg: '#B8C46F', ko: '#3B4A22', en: '#f000aa' },
+    4: { bg: '#b37042', ko: '#4A2B1E', en: '#9bd2e0' },
+    5: { bg: '#d4a63b', ko: '#24305A', en: '#4e8cd9' },
+    6: { bg: '#ffaaa1', ko: '#5C2B38', en: '#83f2d7' },
+    0: { bg: '#9A8FBF', ko: '#2E2650', en: '#C5D08F' }
   };
   const p = new URLSearchParams(location.search).get('day');
   const d = p !== null ? Number(p) : new Date().getDay();
