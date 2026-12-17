@@ -431,7 +431,10 @@ h2 { font-size:1.3em; color: var(--primary-color); }
 }
 
 .game-button {
-  flex: 0 0 200px;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 360px;       /* PC에서 너무 길어지지 않게 */
+  align-self: center;     /* 가운데 정렬 */
   height: 45px;
   padding: 12px 0;
   font-size: 1.2em;     
